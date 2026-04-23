@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f3ec613087404b438a803ebb03a9460, type: 3}
+  m_Name: BurningShot
+  m_EditorClassIdentifier: 
+  skillName: "H\u1ECFa Thi\xEAu"
+  skillDescription: "\u0110\u1ED1t m\xE1u k\u1EBB \u0111\u1ECBch trong 5s, h\u1ED3i
+    chi\xEAu 20s"
+  hasCooldown: 1
+  cooldown: 20
+  burnDamageMultiplier: 0.2
+  burnDuration: 5
+  burnInterval: 0.5

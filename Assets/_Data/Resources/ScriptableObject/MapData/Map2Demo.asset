@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f28b6ccec6e9f0d44882863045a254ca, type: 3}
+  m_Name: Map2Demo
+  m_EditorClassIdentifier: 
+  id: 2
+  mapName: Map2
+  CoinStart: 13000
+  mainBaseHealth: 500
+  towerDatas:
+  - {fileID: 11400000, guid: 7a1b7ed1a9e33a34da4bd68871b29a5f, type: 2}
+  - {fileID: 11400000, guid: 57672cae4e065924f8a5786a5fb0f874, type: 2}
+  - {fileID: 11400000, guid: fc62e0b59cd591e4490b75455d7154b2, type: 2}
+  - {fileID: 11400000, guid: b9c4225be7d416e44ae52cb94658b47b, type: 2}
+  - {fileID: 11400000, guid: 91ceb4edb216a754d8d162e90655f948, type: 2}
+  - {fileID: 11400000, guid: 1c7fbdd6c0ba064469d20f00f64c05ca, type: 2}
+  timeBetweenPhases: 5
+  phases:
+  - phaseNumber: 1
+    duration: 30
+    spawnInterval: {x: 2, y: 3}
+    healthIncreasePercentage: 1.5
+    moveSpeedIncreasePercentage: 0.2
+    damageIncreasePercentage: 0.1
+    armorIncreasePercentage: 0.5
+    enemies:
+    - enemyData: {fileID: 11400000, guid: cbeb3c0d1a2f8b44b8a4a08fe52f993f, type: 2}
+      weight: 30
+    - enemyData: {fileID: 11400000, guid: 56b174f3e0ed2ca4986719ccc2d9ade3, type: 2}
+      weight: 30
+  - phaseNumber: 2
+    duration: 60
+    spawnInterval: {x: 2, y: 4}
+    healthIncreasePercentage: 1.5
+    moveSpeedIncreasePercentage: 0.2
+    damageIncreasePercentage: 0.1
+    armorIncreasePercentage: 0.5
+    enemies:
+    - enemyData: {fileID: 11400000, guid: c6d8cce2896a14a449dadf4555f156b7, type: 2}
+      weight: 30
+    - enemyData: {fileID: 11400000, guid: 084d545befdf63247abf329edf086500, type: 2}
+      weight: 30
+    - enemyData: {fileID: 11400000, guid: 56b174f3e0ed2ca4986719ccc2d9ade3, type: 2}
+      weight: 30
+  - phaseNumber: 3
+    duration: 10
+    spawnInterval: {x: 1, y: 3}
+    healthIncreasePercentage: 3
+    moveSpeedIncreasePercentage: 0.4
+    damageIncreasePercentage: 0.2
+    armorIncreasePercentage: 1
+    enemies:
+    - enemyData: {fileID: 11400000, guid: c6d8cce2896a14a449dadf4555f156b7, type: 2}
+      weight: 32
+    - enemyData: {fileID: 11400000, guid: 56b174f3e0ed2ca4986719ccc2d9ade3, type: 2}
+      weight: 40
+    - enemyData: {fileID: 11400000, guid: 084d545befdf63247abf329edf086500, type: 2}
+      weight: 35
+    - enemyData: {fileID: 11400000, guid: dc442ff79217b294eb9fb90527ed5973, type: 2}
+      weight: 30
+    - enemyData: {fileID: 11400000, guid: cbeb3c0d1a2f8b44b8a4a08fe52f993f, type: 2}
+      weight: 40

@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e9f0ed93c103d24581546443ae4a656, type: 3}
+  m_Name: FlameTower
+  m_EditorClassIdentifier: 
+  id: 2
+  towerName: "Ph\xE1o ho\u1EA3 di\u1EC7m"
+  icon: {fileID: 21300000, guid: 298b68761011b1945bcb85ce2d87af2e, type: 3}
+  poolType: 7
+  price: 65
+  towerStats:
+    damageStat:
+      damage: 15
+      priceUpgrade: 50
+      damagePerLevel: 2
+      level: 1
+      maxLevel: 7
+      levelInput: 1
+    fireRateStat:
+      fireRate: 0.7
+      priceUpgrade: 70
+      fireRatePerLevel: 0.3
+      level: 1
+      maxLevel: 6
+      levelInput: 1
+    rangeStat:
+      range: 4
+      priceUpgrade: 40
+      rangePerLevel: 0.4
+      level: 1
+      maxLevel: 5
+      levelInput: 1
+    criticalChanceStat:
+      criticalChance: 0.05
+      priceUpgrade: 100
+      criticalChancePerLevel: 0.05
+      level: 1
+      maxLevel: 10
+      levelInput: 1
+    criticalDamageStat:
+      criticalDamage: 1.5
+      priceUpgrade: 120
+      criticalDamagePerLevel: 0.3
+      level: 1
+      maxLevel: 6
+      levelInput: 1
+    armorPiercingStat:
+      armorPiercing: 0
+      priceUpgrade: 90
+      armorPiercingPerLevel: 0.1
+      level: 1
+      maxLevel: 6
+      levelInput: 1
+  towerSkill: {fileID: 11400000, guid: f4b67727b8193d841b7207f54541968a, type: 2}

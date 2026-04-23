@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e9f0ed93c103d24581546443ae4a656, type: 3}
+  m_Name: FirstStrikeTower
+  m_EditorClassIdentifier: 
+  id: 5
+  towerName: "Ph\xE1o ph\u1EE7 \u0111\u1EA7u"
+  icon: {fileID: 21300000, guid: 114fdd104e9e59a4c98a2f1ed08ce6f4, type: 3}
+  poolType: 10
+  price: 50
+  towerStats:
+    damageStat:
+      damage: 15
+      priceUpgrade: 50
+      damagePerLevel: 2
+      level: 1
+      maxLevel: 7
+      levelInput: 7
+    fireRateStat:
+      fireRate: 0.7
+      priceUpgrade: 70
+      fireRatePerLevel: 0.3
+      level: 1
+      maxLevel: 6
+      levelInput: 1
+    rangeStat:
+      range: 4
+      priceUpgrade: 40
+      rangePerLevel: 0.4
+      level: 1
+      maxLevel: 5
+      levelInput: 5
+    criticalChanceStat:
+      criticalChance: 0.05
+      priceUpgrade: 100
+      criticalChancePerLevel: 0.05
+      level: 1
+      maxLevel: 10
+      levelInput: 1
+    criticalDamageStat:
+      criticalDamage: 1.5
+      priceUpgrade: 120
+      criticalDamagePerLevel: 0.3
+      level: 1
+      maxLevel: 6
+      levelInput: 1
+    armorPiercingStat:
+      armorPiercing: 0
+      priceUpgrade: 90
+      armorPiercingPerLevel: 0.1
+      level: 1
+      maxLevel: 6
+      levelInput: 6
+  towerSkill: {fileID: 11400000, guid: ceeaddba2be3b804488c3d664edf5157, type: 2}

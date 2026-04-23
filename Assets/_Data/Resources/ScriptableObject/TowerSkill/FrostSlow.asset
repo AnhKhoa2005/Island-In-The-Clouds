@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 492b2151509b31841b30bf5a1593c0cb, type: 3}
+  m_Name: FrostSlow
+  m_EditorClassIdentifier: 
+  skillName: "B\u0103ng gi\xE1"
+  skillDescription: "L\xE0m ch\u1EADm k\u1EBB \u0111\u1ECBch trong 1s, h\u1ED3i chi\xEAu
+    20s"
+  hasCooldown: 1
+  cooldown: 20
+  slowPercent: 0.5
+  slowDuration: 2

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01fd891cbba75bd4586bf19fc402827e, type: 3}
+  m_Name: VenomStack
+  m_EditorClassIdentifier: 
+  skillName: "Nhi\u1EC5m \u0110\u1ED9c T\xEDch T\u1EE5"
+  skillDescription: "M\u1ED7i ph\xE1t b\u1EAFn tr\xFAng c\xF9ng m\u1EE5c ti\xEAu
+    s\u1EBD gia t\u0103ng s\xE1t th\u01B0\u01A1ng, c\u1ED9ng d\u1ED3n t\u1ED1i \u0111a
+    5 l\u1EA7n"
+  hasCooldown: 0
+  cooldown: 0
+  damagePercentPerStack: 0.2
+  maxStack: 5
+  targetEnemy: {fileID: 0}
