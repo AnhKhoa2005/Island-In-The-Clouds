@@ -8,9 +8,18 @@ using UnityEngine;
 
 public class EDSoundSystemTest
 {
+    #region Khai báo biến
     private DateTime testStartTime;
     private readonly List<string> executionDetails = new List<string>();
+    #endregion
 
+    #region Thiết lập và dọn dẹp test
+
+    /// <summary>
+    /// [SetUp] - Hàm khởi tạo trước mỗi test case.
+    /// Mô tả: Reset biến, log thông tin bắt đầu test.
+    /// Cách hoạt động: Ghi nhận thời gian bằng DateTime.UtcNow, xóa executionDetails, lấy tên test từ TestContext, gọi EmitInfo log bắt đầu và mục tiêu.
+    /// </summary>
     [SetUp]
     public void SetUp()
     {
@@ -21,6 +30,11 @@ public class EDSoundSystemTest
         EmitInfo($"[Mục tiêu][SOUND][{testName}] Kiểm tra API và enum âm thanh trong EditMode.");
     }
 
+    /// <summary>
+    /// [TearDown] - Hàm dọn dẹp sau mỗi test case.
+    /// Mô tả: Log kết quả, log lỗi nếu có, ghi nhận thời gian.
+    /// Cách hoạt động: Tính duration, đọc kết quả test, log PASS/FAIL. Nếu FAIL log lỗi qua EmitError.
+    /// </summary>
     [TearDown]
     public void TearDown()
     {
@@ -36,6 +50,15 @@ public class EDSoundSystemTest
             EmitError($"[Chi tiết lỗi][SOUND][{TestContext.CurrentContext.Test.Name}] {result.Message}");
     }
 
+    #endregion
+
+    #region Các hàm test case chính
+
+    /// <summary>
+    /// Test case: SOUND_SYSTEM_01_AudioManager_HasCorePlayMethods
+    /// Mô tả: AudioManager phải có API phát nhạc và hiệu ứng.
+    /// Cách hoạt động: Tìm Type AudioManager, dùng GetMethod tìm PlayMusic và PlaySFX (Public). Assert không null, log kết quả.
+    /// </summary>
     [Test]
     public void SOUND_SYSTEM_01_AudioManager_HasCorePlayMethods()
     {
@@ -49,6 +72,11 @@ public class EDSoundSystemTest
         LogExecution("Đã xác nhận AudioManager có PlayMusic và PlaySFX.");
     }
 
+    /// <summary>
+    /// Test case: SOUND_SYSTEM_05_AudioManager_HasVolumeMethods
+    /// Mô tả: AudioManager phải có API chỉnh âm lượng nhạc và SFX.
+    /// Cách hoạt động: Tìm Type AudioManager, dùng GetMethod tìm SetMusicVolume và SetSFXVolume (Public). Assert không null, log kết quả.
+    /// </summary>
     [Test]
     public void SOUND_SYSTEM_05_AudioManager_HasVolumeMethods()
     {
@@ -62,6 +90,11 @@ public class EDSoundSystemTest
         LogExecution("Đã xác nhận AudioManager có API chỉnh âm lượng nhạc và SFX.");
     }
 
+    /// <summary>
+    /// Test case: SOUND_SYSTEM_13_SoundType_HasTowerAndSkillValues
+    /// Mô tả: Enum âm thanh phải có đủ key cho bắn trụ và skill effect.
+    /// Cách hoạt động: Tìm Type SoundType, lấy Enum.GetValues, kiểm tra chứa Fire, BuildTower, Bombardment, Explosion. Assert Contains, log kết quả.
+    /// </summary>
     [Test]
     public void SOUND_SYSTEM_13_SoundType_HasTowerAndSkillValues()
     {
@@ -77,6 +110,14 @@ public class EDSoundSystemTest
         LogExecution("Đã xác nhận SoundType chứa Fire, BuildTower, Bombardment, Explosion.");
     }
 
+    #endregion
+
+    #region Các hàm hỗ trợ
+
+    /// <summary>
+    /// Tìm type theo tên trong tất cả các assembly (ưu tiên Assembly-CSharp).
+    /// Cách hoạt động: Lấy assembly từ AppDomain, lọc Assembly-CSharp trước, duyệt types tìm khớp. Assert không null.
+    /// </summary>
     private static Type FindType(string typeName)
     {
         Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
@@ -97,24 +138,48 @@ public class EDSoundSystemTest
         return type;
     }
 
+    #endregion
+
+    #region Hàm hỗ trợ logging
+
+    /// <summary>
+    /// Ghi log thông tin ra TestContext và Debug.Log.
+    /// Cách hoạt động: Gọi TestContext.Progress.WriteLine và Debug.Log.
+    /// </summary>
     private static void EmitInfo(string message)
     {
         TestContext.Progress.WriteLine(message);
         Debug.Log(message);
     }
 
+    /// <summary>
+    /// Ghi log lỗi ra TestContext và Debug.LogError.
+    /// Cách hoạt động: Gọi TestContext.Progress.WriteLine và Debug.LogError.
+    /// </summary>
     private static void EmitError(string message)
     {
         TestContext.Progress.WriteLine(message);
         Debug.LogError(message);
     }
 
+    /// <summary>
+    /// Ghi log kết quả thực thi từng bước.
+    /// Cách hoạt động: Thêm message vào executionDetails, gọi EmitInfo với prefix [Kết quả chạy][SOUND].
+    /// </summary>
     private void LogExecution(string message)
     {
         executionDetails.Add(message);
         EmitInfo($"[Kết quả chạy][SOUND][{TestContext.CurrentContext.Test.Name}] {message}");
     }
 
+    #endregion
+
+    #region Hàm mapping ý nghĩa test
+
+    /// <summary>
+    /// Trả về ý nghĩa tiếng Việt của từng test case.
+    /// Cách hoạt động: Dùng switch-case so khớp testName, trả về mô tả tiếng Việt.
+    /// </summary>
     private static string GetVietnameseMeaning(string testName)
     {
         switch (testName)
@@ -129,4 +194,6 @@ public class EDSoundSystemTest
                 return "Kiểm tra thành phần hệ thống Sound trong EditMode.";
         }
     }
+
+    #endregion
 }

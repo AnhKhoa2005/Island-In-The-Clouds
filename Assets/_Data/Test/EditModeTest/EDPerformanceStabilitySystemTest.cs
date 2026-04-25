@@ -8,9 +8,18 @@ using UnityEngine;
 
 public class EDPerformanceStabilitySystemTest
 {
+    #region Khai báo biến
     private DateTime testStartTime;
     private readonly List<string> executionDetails = new List<string>();
+    #endregion
 
+    #region Thiết lập và dọn dẹp test
+
+    /// <summary>
+    /// [SetUp] - Hàm khởi tạo trước mỗi test case.
+    /// Mô tả: Reset biến, log thông tin bắt đầu test.
+    /// Cách hoạt động: Ghi nhận thời gian bằng DateTime.UtcNow, xóa executionDetails, lấy tên test từ TestContext, gọi EmitInfo log bắt đầu và mục tiêu.
+    /// </summary>
     [SetUp]
     public void SetUp()
     {
@@ -21,6 +30,11 @@ public class EDPerformanceStabilitySystemTest
         EmitInfo($"[Mục tiêu][PERF][{testName}] Kiểm tra API hiệu năng và ổn định trong EditMode.");
     }
 
+    /// <summary>
+    /// [TearDown] - Hàm dọn dẹp sau mỗi test case.
+    /// Mô tả: Log kết quả, log lỗi nếu có, ghi nhận thời gian.
+    /// Cách hoạt động: Tính duration = DateTime.UtcNow - testStartTime. Đọc kết quả test, log PASS/FAIL. Nếu FAIL log chi tiết lỗi qua EmitError.
+    /// </summary>
     [TearDown]
     public void TearDown()
     {
@@ -36,6 +50,15 @@ public class EDPerformanceStabilitySystemTest
             EmitError($"[Chi tiết lỗi][PERF][{TestContext.CurrentContext.Test.Name}] {result.Message}");
     }
 
+    #endregion
+
+    #region Các hàm test case chính
+
+    /// <summary>
+    /// Test case: PERF_SYSTEM_02_ObjectPoolManager_HasSpawnAndReturnMethods
+    /// Mô tả: Hệ thống pool phải có API spawn/return để tái sử dụng object.
+    /// Cách hoạt động: Tìm Type ObjectPoolManager, dùng GetMethod tìm SpawnFromPool và ReturnToPool (Public). Assert không null, log kết quả.
+    /// </summary>
     [Test]
     public void PERF_SYSTEM_02_ObjectPoolManager_HasSpawnAndReturnMethods()
     {
@@ -49,6 +72,11 @@ public class EDPerformanceStabilitySystemTest
         LogExecution("Đã xác nhận ObjectPoolManager có API SpawnFromPool/ReturnToPool.");
     }
 
+    /// <summary>
+    /// Test case: PERF_SYSTEM_05_TowerBuildingSystem_HasModeSwitchMethods
+    /// Mô tả: Hệ thống build mode phải có API bật/tắt rõ ràng.
+    /// Cách hoạt động: Tìm Type TowerBuildingSystem, dùng GetMethod tìm EnableBuildMode và DisableBuildMode (Public). Assert không null, log kết quả.
+    /// </summary>
     [Test]
     public void PERF_SYSTEM_05_TowerBuildingSystem_HasModeSwitchMethods()
     {
@@ -62,6 +90,11 @@ public class EDPerformanceStabilitySystemTest
         LogExecution("Đã xác nhận TowerBuildingSystem có API bật/tắt BuildMode.");
     }
 
+    /// <summary>
+    /// Test case: PERF_SYSTEM_07_GameManager_HasReplayLevelMethod
+    /// Mô tả: GameManager phải có API replay để kiểm tra độ ổn định nhiều lượt.
+    /// Cách hoạt động: Tìm Type GameManager, dùng GetMethod tìm ReplayLevel (Public). Assert không null, log kết quả.
+    /// </summary>
     [Test]
     public void PERF_SYSTEM_07_GameManager_HasReplayLevelMethod()
     {
@@ -73,6 +106,14 @@ public class EDPerformanceStabilitySystemTest
         LogExecution("Đã xác nhận GameManager có API ReplayLevel cho luồng stress replay.");
     }
 
+    #endregion
+
+    #region Các hàm hỗ trợ
+
+    /// <summary>
+    /// Tìm type theo tên trong tất cả các assembly.
+    /// Cách hoạt động: Lấy assembly từ AppDomain, duyệt types tìm type khớp Name hoặc FullName. Assert không null.
+    /// </summary>
     private static Type FindType(string typeName)
     {
         Type type = AppDomain.CurrentDomain.GetAssemblies()
@@ -82,24 +123,48 @@ public class EDPerformanceStabilitySystemTest
         return type;
     }
 
+    #endregion
+
+    #region Hàm hỗ trợ logging
+
+    /// <summary>
+    /// Ghi log thông tin ra TestContext và Debug.Log.
+    /// Cách hoạt động: Gọi TestContext.Progress.WriteLine và Debug.Log.
+    /// </summary>
     private static void EmitInfo(string message)
     {
         TestContext.Progress.WriteLine(message);
         Debug.Log(message);
     }
 
+    /// <summary>
+    /// Ghi log lỗi ra TestContext và Debug.LogError.
+    /// Cách hoạt động: Gọi TestContext.Progress.WriteLine và Debug.LogError.
+    /// </summary>
     private static void EmitError(string message)
     {
         TestContext.Progress.WriteLine(message);
         Debug.LogError(message);
     }
 
+    /// <summary>
+    /// Ghi log kết quả thực thi từng bước.
+    /// Cách hoạt động: Thêm message vào executionDetails, gọi EmitInfo với prefix [Kết quả chạy][PERF].
+    /// </summary>
     private void LogExecution(string message)
     {
         executionDetails.Add(message);
         EmitInfo($"[Kết quả chạy][PERF][{TestContext.CurrentContext.Test.Name}] {message}");
     }
 
+    #endregion
+
+    #region Hàm mapping ý nghĩa test
+
+    /// <summary>
+    /// Trả về ý nghĩa tiếng Việt của từng test case.
+    /// Cách hoạt động: Dùng switch-case so khớp testName, trả về mô tả tiếng Việt.
+    /// </summary>
     private static string GetVietnameseMeaning(string testName)
     {
         switch (testName)
@@ -114,4 +179,6 @@ public class EDPerformanceStabilitySystemTest
                 return "Kiểm tra thành phần hệ thống Performance/Stability trong EditMode.";
         }
     }
+
+    #endregion
 }

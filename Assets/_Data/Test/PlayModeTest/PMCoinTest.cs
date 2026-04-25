@@ -12,12 +12,23 @@ using UnityEngine.TestTools;
 
 public class PMCoinTest
 {
+    #region Khai báo biến và hằng số
     private const string MapSceneName = "Map1";
     private readonly List<GameObject> createdObjects = new List<GameObject>();
     private readonly List<string> executionDetails = new List<string>();
     private object shopManager;
     private DateTime testStartTime;
 
+
+    #endregion
+
+    #region Thiết lập và dọn dẹp test
+
+    /// <summary>
+    /// [SetUp] - Hàm khởi tạo trước mỗi test case.
+    /// Mô tả: Reset lại các biến, log thông tin bắt đầu test, ghi nhận thời gian bắt đầu.
+    /// Cách hoạt động: Ghi nhận thời gian bắt đầu bằng DateTime.UtcNow, xóa danh sách executionDetails, lấy tên test hiện tại từ TestContext, gọi EmitInfo để log thông tin bắt đầu và mục tiêu của test.
+    /// </summary>
     [SetUp]
     public void SetUp()
     {
@@ -28,6 +39,12 @@ public class PMCoinTest
         EmitInfo($"[Mục tiêu][COIN][{testName}] Kiểm tra dòng tiền khi chiến đấu trong PlayMode.");
     }
 
+
+    /// <summary>
+    /// [TearDown] - Hàm dọn dẹp sau mỗi test case.
+    /// Mô tả: Hủy các object tạo tạm, log kết quả, log lỗi nếu có, ghi nhận thời gian thực thi.
+    /// Cách hoạt động: Duyệt ngược danh sách createdObjects và gọi DestroyImmediate từng object, xóa danh sách. Tính thời gian thực thi bằng hiệu DateTime.UtcNow - testStartTime. Đọc kết quả test từ TestContext, log PASS/FAIL cùng thời gian. Nếu FAIL thì log thêm chi tiết lỗi qua EmitError.
+    /// </summary>
     [TearDown]
     public void TearDown()
     {
@@ -50,24 +67,50 @@ public class PMCoinTest
             EmitError($"[Chi tiết lỗi][COIN][{TestContext.CurrentContext.Test.Name}] {result.Message}");
     }
 
+    #endregion
+
+
+    #region Hàm hỗ trợ logging
+
+    /// <summary>
+    /// Ghi log thông tin ra TestContext và Debug.Log (dùng cho log thường).
+    /// Cách hoạt động: Gọi TestContext.Progress.WriteLine để ghi log vào output của NUnit, đồng thời gọi Debug.Log để ghi vào console Unity.
+    /// </summary>
     private static void EmitInfo(string message)
     {
         TestContext.Progress.WriteLine(message);
         Debug.Log(message);
     }
 
+    /// <summary>
+    /// Ghi log lỗi ra TestContext và Debug.LogError.
+    /// Cách hoạt động: Gọi TestContext.Progress.WriteLine để ghi log lỗi vào output NUnit, đồng thời gọi Debug.LogError để ghi lỗi vào console Unity với mức độ Error.
+    /// </summary>
     private static void EmitError(string message)
     {
         TestContext.Progress.WriteLine(message);
         Debug.LogError(message);
     }
 
+    /// <summary>
+    /// Ghi log kết quả thực thi từng bước trong test.
+    /// Cách hoạt động: Thêm message vào danh sách executionDetails để theo dõi tiến trình, sau đó gọi EmitInfo với prefix [Kết quả chạy][COIN] kèm tên test hiện tại và nội dung message.
+    /// </summary>
     private void LogExecution(string message)
     {
         executionDetails.Add(message);
         EmitInfo($"[Kết quả chạy][COIN][{TestContext.CurrentContext.Test.Name}] {message}");
     }
 
+    #endregion
+
+
+    #region Hàm mapping ý nghĩa test
+
+    /// <summary>
+    /// Trả về ý nghĩa tiếng Việt của từng test case.
+    /// Cách hoạt động: Dùng switch-case so khớp tên test (testName) với từng case cố định, trả về chuỗi mô tả tiếng Việt tương ứng. Nếu không khớp case nào thì trả về mô tả mặc định.
+    /// </summary>
     private static string GetVietnameseMeaning(string testName)
     {
         switch (testName)
@@ -81,6 +124,16 @@ public class PMCoinTest
         }
     }
 
+    #endregion
+
+
+    #region Các hàm test case chính
+
+    /// <summary>
+    /// Test case: COIN_01_InitCoin_FromMapCoinStart
+    /// Mô tả: Kiểm tra khởi tạo coin từ dữ liệu map.
+    /// Cách hoạt động: Load scene map, tìm ShopManager, gọi Init(250), kiểm tra coin đúng 250, log kết quả.
+    /// </summary>
     [UnityTest]
     public IEnumerator COIN_01_InitCoin_FromMapCoinStart()
     {
@@ -97,6 +150,12 @@ public class PMCoinTest
         LogExecution("Coin khởi tạo thành công: 250.");
     }
 
+
+    /// <summary>
+    /// Test case: COIN_16_EnemyDie_AddsCoinReward
+    /// Mô tả: Địch chết phải cộng coin thưởng đúng số lượng.
+    /// Cách hoạt động: Set coin về 0, tạo enemy, gây sát thương chết địch, kiểm tra coin tăng đúng, log kết quả.
+    /// </summary>
     [UnityTest]
     public IEnumerator COIN_16_EnemyDie_AddsCoinReward()
     {
@@ -118,6 +177,12 @@ public class PMCoinTest
         LogExecution($"Địch chết: coin {beforeCoin} -> {afterCoin}, cộng {afterCoin - beforeCoin}.");
     }
 
+
+    /// <summary>
+    /// Test case: COIN_17_EnemyNotDead_DoesNotAddCoin
+    /// Mô tả: Địch chưa chết thì coin không được cộng.
+    /// Cách hoạt động: Set coin, tạo enemy máu nhiều, gây sát thương không chết, kiểm tra coin không đổi, log kết quả.
+    /// </summary>
     [UnityTest]
     public IEnumerator COIN_17_EnemyNotDead_DoesNotAddCoin()
     {
@@ -139,6 +204,12 @@ public class PMCoinTest
         LogExecution($"Địch chưa chết: coin giữ nguyên {beforeCoin} -> {afterCoin}.");
     }
 
+
+    /// <summary>
+    /// Test case: COIN_18_BountyHunter_AddsExtraCoinOnKill
+    /// Mô tả: BountyHunter phải cộng thêm coin khi kết liễu địch.
+    /// Cách hoạt động: Set coin, tạo enemy, gây sát thương chết địch, gọi OnKill của BountyHunter, kiểm tra coin tăng gấp đôi, log kết quả.
+    /// </summary>
     [UnityTest]
     public IEnumerator COIN_18_BountyHunter_AddsExtraCoinOnKill()
     {
@@ -164,6 +235,12 @@ public class PMCoinTest
         LogExecution($"Kill thường + BountyHunter: coin {beforeCoin} -> {afterCoin}, cộng {afterCoin - beforeCoin}.");
     }
 
+
+    /// <summary>
+    /// Test case: COIN_27_EnemyDie_RaisesOnUpdateCoinEvent
+    /// Mô tả: Khi địch chết phải bắn event cập nhật coin và coin tăng đúng.
+    /// Cách hoạt động: Load map, tìm ShopManager và EventManager, đăng ký lắng nghe event, tạo enemy, giết địch, kiểm tra event được raise và coin tăng đúng, log kết quả.
+    /// </summary>
     [UnityTest]
     public IEnumerator COIN_27_EnemyDie_RaisesOnUpdateCoinEvent()
     {
@@ -192,6 +269,15 @@ public class PMCoinTest
         LogExecution($"Địch chết bắn event OnUpdateCoin {raised} lần, coin {beforeCoin} -> {afterCoin}.");
     }
 
+    #endregion
+
+
+    #region Các hàm hỗ trợ gameplay cho test
+
+    /// <summary>
+    /// Đảm bảo scene map đã được load, nếu chưa thì load.
+    /// Cách hoạt động: Kiểm tra tên scene hiện tại qua SceneManager.GetActiveScene(). Nếu đã đúng MapSceneName thì yield break ngay. Nếu chưa thì gọi SceneManager.LoadSceneAsync để load scene bất đồng bộ và chờ cho đến khi asyncLoad.isDone.
+    /// </summary>
     private static IEnumerator EnsureMapLoaded()
     {
         if (SceneManager.GetActiveScene().name == MapSceneName)
@@ -202,12 +288,22 @@ public class PMCoinTest
             yield return null;
     }
 
+
+    /// <summary>
+    /// Tìm component trong scene theo tên type.
+    /// Cách hoạt động: Gọi FindType để tìm Type theo tên, nếu null thì trả về null. Nếu tìm được type thì gọi FindObjectOfType để tìm instance đầu tiên của type đó trong scene hiện tại.
+    /// </summary>
     private object FindSceneComponent(string typeName)
     {
         Type type = FindType(typeName);
         return type == null ? null : UnityEngine.Object.FindObjectOfType(type);
     }
 
+
+    /// <summary>
+    /// Tạo enemy giả lập cho test với số máu và coinReward tùy ý.
+    /// Cách hoạt động: Tạo GameObject "Enemy" cùng các child (Model với Animator, HeadPoint, MidPoint, FootPoint, Dummy). Tắt LogAssert rồi AddComponent HitFeedback và EnemyBase. Gán các field/property cần thiết (headPoint, midPoint, footPoint, hitFeedback, Agent, Anim) qua reflection. Tạo EnemyData và EnemyStats ScriptableObject, gán coinReward, maxHealth, baseMoveSpeed, damage, armor. Cuối cùng gán enemyData và currentHealth cho enemy.
+    /// </summary>
     private object CreateEnemy(int maxHealth, int coinReward)
     {
         GameObject go = new GameObject("Enemy");
@@ -257,6 +353,11 @@ public class PMCoinTest
         return enemy;
     }
 
+
+    /// <summary>
+    /// Tạo thông tin sát thương cuối cùng cho enemy (dùng cho test damage/coin).
+    /// Cách hoạt động: Tạo instance FinalDamageInfo qua Activator.CreateInstance, sau đó dùng SetField để gán damage, damageType (parse từ enum DamageType) và coinReward vào object.
+    /// </summary>
     private object CreateFinalDamageInfo(int damage, string damageTypeName, int coinReward)
     {
         object info = Activator.CreateInstance(FindType("FinalDamageInfo"));
@@ -266,18 +367,33 @@ public class PMCoinTest
         return info;
     }
 
+
+    /// <summary>
+    /// Set giá trị coin cho ShopManager.
+    /// Cách hoạt động: Dùng reflection lấy PropertyInfo của property "Coin" (public) từ shopManager, sau đó gọi SetValue để gán giá trị coin mới.
+    /// </summary>
     private void SetCoin(int value)
     {
         PropertyInfo property = shopManager.GetType().GetProperty("Coin", BindingFlags.Instance | BindingFlags.Public);
         property.SetValue(shopManager, value);
     }
 
+
+    /// <summary>
+    /// Lấy giá trị coin hiện tại từ ShopManager.
+    /// Cách hoạt động: Dùng reflection lấy PropertyInfo của property "Coin" (public) từ shopManager, gọi GetValue để đọc giá trị hiện tại và ép kiểu về int để trả về.
+    /// </summary>
     private int GetCoin()
     {
         PropertyInfo property = shopManager.GetType().GetProperty("Coin", BindingFlags.Instance | BindingFlags.Public);
         return (int)property.GetValue(shopManager);
     }
 
+
+    /// <summary>
+    /// Gọi method public có tham số cho object (dùng reflection).
+    /// Cách hoạt động: Dùng GetMethod với BindingFlags Public | Instance để tìm method theo tên. Assert kiểm tra method không null. Gọi method.Invoke với tham số truyền vào dưới dạng mảng object và trả về kết quả.
+    /// </summary>
     private static object InvokePublic(object instance, string methodName, object arg)
     {
         MethodInfo method = instance.GetType().GetMethod(methodName, BindingFlags.Instance | BindingFlags.Public);
@@ -285,6 +401,11 @@ public class PMCoinTest
         return method.Invoke(instance, new[] { arg });
     }
 
+
+    /// <summary>
+    /// Đăng ký lắng nghe event game cho test (dùng cho event như OnUpdateCoin).
+    /// Cách hoạt động: Tìm type enum GameEvent, parse tên event thành giá trị enum. Dùng reflection tìm method "Subscribe" trên EventManager, Assert không null, rồi gọi Invoke với eventValue và handler callback.
+    /// </summary>
     private static void SubscribeGameEvent(object eventManager, string eventName, Action<object> handler)
     {
         Type gameEventType = FindType("GameEvent");
@@ -294,12 +415,22 @@ public class PMCoinTest
         method.Invoke(eventManager, new object[] { eventValue, handler });
     }
 
+
+    /// <summary>
+    /// Set giá trị cho field private/protected của object (dùng reflection).
+    /// Cách hoạt động: Gọi FindField để tìm FieldInfo theo tên (hỗ trợ cả lớp cha), sau đó gọi field.SetValue để gán giá trị mới cho field trên target object.
+    /// </summary>
     private static void SetField(object target, string fieldName, object value)
     {
         FieldInfo field = FindField(target.GetType(), fieldName);
         field.SetValue(target, value);
     }
 
+
+    /// <summary>
+    /// Set giá trị cho property của object (dùng reflection).
+    /// Cách hoạt động: Dùng GetProperty với BindingFlags Public | NonPublic | Instance để tìm PropertyInfo theo tên. Assert kiểm tra property không null, rồi gọi property.SetValue để gán giá trị mới.
+    /// </summary>
     private static void SetProperty(object target, string propertyName, object value)
     {
         PropertyInfo property = target.GetType().GetProperty(propertyName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
@@ -307,6 +438,11 @@ public class PMCoinTest
         property.SetValue(target, value);
     }
 
+
+    /// <summary>
+    /// Tìm field theo tên, hỗ trợ cả lớp cha (dùng reflection).
+    /// Cách hoạt động: Duyệt từ type hiện tại lên BaseType, ở mỗi cấp gọi GetField với BindingFlags NonPublic | Public | Instance. Dừng khi tìm được field hoặc hết chuỗi kế thừa. Assert kiểm tra field không null trước khi trả về.
+    /// </summary>
     private static FieldInfo FindField(Type type, string fieldName)
     {
         FieldInfo field = null;
@@ -320,12 +456,22 @@ public class PMCoinTest
         return field;
     }
 
+
+    /// <summary>
+    /// Lấy giá trị enum theo tên (dùng reflection).
+    /// Cách hoạt động: Gọi FindType để tìm Type của enum theo tên, sau đó dùng Enum.Parse để chuyển chuỗi valueName thành giá trị enum tương ứng và trả về.
+    /// </summary>
     private static object GetEnumValue(string enumTypeName, string valueName)
     {
         Type enumType = FindType(enumTypeName);
         return Enum.Parse(enumType, valueName);
     }
 
+
+    /// <summary>
+    /// Tìm type theo tên trong tất cả các assembly (ưu tiên Assembly-CSharp).
+    /// Cách hoạt động: Lấy tất cả assembly từ AppDomain.CurrentDomain. Lọc assembly có tên "Assembly-CSharp" trước, duyệt types tìm type khớp FullName hoặc Name. Nếu tìm được thì trả về ngay. Nếu không, duyệt toàn bộ assembly còn lại để tìm type.
+    /// </summary>
     private static Type FindType(string typeName)
     {
         Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
@@ -342,4 +488,6 @@ public class PMCoinTest
             .SelectMany(assembly => assembly.GetTypes())
             .FirstOrDefault(type => type.FullName == typeName || type.Name == typeName);
     }
+
+    #endregion
 }
